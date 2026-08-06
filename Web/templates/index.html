@@ -1,0 +1,119 @@
+{% extends 'template.html' %}
+
+{% block title %}{% if page_title %}{{ page_title }}_小影壁纸_免费壁纸下载{% else %}小影壁纸_免费壁纸下载_4K高清壁纸_手机壁纸{% endif %}{% endblock %}
+{% block keywords %}{% for c in categories %}{{ c.name }},{% endfor %}壁纸,小影壁纸,免费壁纸,免费壁纸下载,4K壁纸,高清壁纸{% endblock %}
+{% block description %}{% if page_title %}小影壁纸提供{{ page_title }}高清壁纸图片免费下载，海量4K壁纸、电脑壁纸、手机壁纸每日更新，全部免费。{% else %}小影壁纸提供海量高清壁纸、4K壁纸、电脑壁纸、手机壁纸免费下载，每日更新，全部免费。{% endif %}{% endblock %}
+
+{% block head %}
+<style>
+    .wallpaper-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 16px;
+    }
+    .wallpaper-item {
+        display: block;
+        text-decoration: none;
+        color: #333;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        overflow: hidden;
+        transition: box-shadow .2s;
+    }
+    .wallpaper-item:hover {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+    }
+    .wallpaper-item img {
+        display: block;
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        background: #f0f0f0;
+    }
+    .wallpaper-item b {
+        display: block;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .empty-tip {
+        text-align: center;
+        color: #999;
+        padding: 60px 0;
+    }
+    /* 分页 */
+    .pager {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 20px 0 40px;
+    }
+    .pager a, .pager b, .pager span {
+        display: inline-block;
+        min-width: 36px;
+        height: 36px;
+        line-height: 36px;
+        margin: 0 3px;
+        padding: 0 10px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: normal;
+    }
+    .pager a {
+        color: #333;
+        background: #f5f5f5;
+        text-decoration: none;
+    }
+    .pager a:hover {
+        background: #3a8ee6;
+        color: #fff;
+    }
+    .pager b.current {
+        color: #fff;
+        background: #3a8ee6;
+    }
+    .pager .pg-slh {
+        background: none;
+        color: #999;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wallpaper-list">
+    {% for item in wallpapers %}
+    <a class="wallpaper-item" href="{% if item.detail_id %}{% url 'detail' item.detail_id %}{% else %}#{% endif %}" title="{{ item.title }}">
+        <img src="{% url 'proxy_image' %}?url={{ item.image|urlencode }}" alt="{{ item.title }}" loading="lazy">
+        <b>{{ item.title }}</b>
+    </a>
+    {% empty %}
+    <p class="empty-tip">{% if search_kw %}未找到与「{{ search_kw }}」相关的壁纸{% else %}暂无壁纸数据{% endif %}</p>
+    {% endfor %}
+    {% if pager.pages %}
+    <nav class="pager">
+        {% if pager.prev_url %}
+            <a href="{{ pager.prev_url }}">上一页</a>
+        {% endif %}
+        {% for p in pager.pages %}
+            {% if p is None %}
+                <span class="pg-slh">…</span>
+            {% elif p.current %}
+                <b class="current">{{ p.num }}</b>
+            {% else %}
+                <a href="{{ p.url }}">{{ p.num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if pager.next_url %}
+            <a href="{{ pager.next_url }}">下一页</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

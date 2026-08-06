@@ -1,0 +1,59 @@
+<div class="header">
+    <div class="head">
+        <a href="/" class="logo" title="壁纸">{{ SITE_NAME }}</a>
+        <ul class="nav"{% if WALLPAPER_SOURCE == 'haowallpaper' %} id="nav-cats"{% endif %}>
+            {% if WALLPAPER_SOURCE != 'haowallpaper' %}
+            <li><a href="/new/" class="nav-link" rel="nofollow">最新</a></li>
+            <li><a href="/hot/" class="nav-link pc-click">热门</a></li>
+            {% endif %}
+            {% if WALLPAPER_SOURCE == 'haowallpaper' %}
+            <!-- 哲风源：分类直接展示，位置不够时由 common.js 将溢出项收进"其它"下拉 -->
+            {% for c in CATEGORIES %}
+            <li class="nav-cat"><a class="nav-link" href="/{{ c.path }}/" title="{{ c.name }}">{{ c.name }}</a></li>
+            {% endfor %}
+            <li class="nav-more" style="display:none"><a href="javascript:;" class="nav-link">其它</a>
+                <div class="nav-m clearfix tran"></div>
+            </li>
+            {% else %}
+            <li> <a href="javascript:;" class="nav-link">分类</a>
+                <div class="nav-m clearfix tran">
+                <a href="/4kdongman/" title="4K动漫图片">4K动漫</a><a
+                        href="/4kyouxi/" title="4K游戏图片">4K游戏</a><a href="/4kmeinv/"
+                        title="4K美女图片">4K美女</a><a href="/4kfengjing/" title="4K风景图片">4K风景</a><a
+                        href="/4kjuzhao/" title="4K剧照图片">4K剧照</a><a href="/4kqiche/"
+                        title="4K汽车图片">4K汽车</a><a href="/4kdongwu/" title="4K动物图片">4K动物</a><a
+                        href="/4kzongjiao/" title="4K宗教图片">4K宗教</a><a href="/4kbeijing/"
+                        title="4K背景图片">4K背景</a><a href="/pingban/" title="平板图片">平板</a><a href="/cheji/"
+                        title="车机图片">车机</a><a href="/shoujibizhi/" title="4K手机图片">4K手机</a>
+                </div>
+            </li>
+            {% if WALLPAPER_SOURCE != 'haowallpaper' %}
+            <li><a href="javascript:;" class="nav-link">尺寸</a>
+                <div class="nav-m clearfix tran"> <a href="/search/774-0.html">4K壁纸</a><a
+                        href="/s/3840x2400diannaobizhi/">3840x2400壁纸</a><a
+                        href="/search/783-0.html">带鱼屏壁纸</a><a
+                        href="/s/3440x1440daiyuping/">3440x1440壁纸</a><a
+                        href="/5120x1440/">双屏壁纸</a><a href="/5120x1440/">5120x1440壁纸</a><a
+                        href="/5760x1080/">三屏壁纸</a><a href="/5760x1080/"
+                       >5760x1080壁纸</a><a href="/search/369-0.html">5K壁纸</a><a
+                        href="/3840x1080/">3840x1080壁纸</a><a href="/search/2332-0.html">8K壁纸</a><a
+                        href="/2560x1600/">2560x1600壁纸</a><a href="/cheji/">车机壁纸</a><a
+                        href="/shoujibizhi/">4K手机壁纸</a></div>
+            </li>
+            <li><a href="/s/3440x1440daiyuping/" class="nav-link pc-click">带鱼屏</a></li>
+            <li><a href="/s/8K/" class="nav-link pc-click">8K</a></li>
+            <li><a href="/vip.html" class="nav-link" rel="nofollow" style="color:#eeb97e; target=_blank"><b>1元会员</b></a>
+            </li>
+            {% endif %}
+            {% endif %}
+        </ul>
+        <div class="search">
+            <form action="/search/" method="get" name="schform" id="schform">
+                <p><input type="text" name="kw" value="输入壁纸关键字"
+                        onFocus="if(this.value=='输入壁纸关键字') this.value='';"
+                        onBlur="if(this.value=='') this.value='输入壁纸关键字';" autocomplete="off" /></p>
+                <input type="submit" value="" class="sub" />
+            </form>
+        </div>
+    </div>
+</div>

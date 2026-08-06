@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>未登录头像深</title>
+    <defs>
+        <linearGradient x1="78.640625%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" stop-opacity="0.426296848" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" stop-opacity="0.156710965" offset="100%"></stop>
+        </linearGradient>
+        <circle id="path-2" cx="12" cy="12" r="12"></circle>
+        <linearGradient x1="50%" y1="15.5129677%" x2="50%" y2="70.8528646%" id="linearGradient-4">
+            <stop stop-color="#FFFFFF" stop-opacity="0.832540019" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" stop-opacity="0.38731459" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="极简入口引导" transform="translate(-1833, -121)">
+            <g id="编组-40" transform="translate(1833, 121)">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <use id="椭圆形" fill="url(#linearGradient-1)" xlink:href="#path-2"></use>
+                <path d="M12,4.32 C14.9160635,4.32 17.28,6.68393652 17.28,9.6 C17.28,11.1854888 16.5811753,12.6077584 15.4747393,13.5755954 C19.3299192,14.9908086 22.08,18.6942464 22.08,23.04 C22.08,28.6070303 17.5670303,33.12 12,33.12 C6.43296972,33.12 1.92,28.6070303 1.92,23.04 C1.92,18.6942464 4.67008075,14.9908086 8.52487179,13.575057 C7.41882467,12.6077584 6.72,11.1854888 6.72,9.6 C6.72,6.68393652 9.08393652,4.32 12,4.32 Z" id="形状结合" fill="url(#linearGradient-4)" mask="url(#mask-3)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

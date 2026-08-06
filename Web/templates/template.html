@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit" />
+    <meta name="force-rendering" content="webkit" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+    <meta name="baidu-site-verification" content="codeva-D86XF7EVRs" />
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>{% block title %}小影壁纸_免费壁纸下载_4K高清壁纸_手机壁纸{% endblock %}</title>
+    <meta name="keywords" content="{% block keywords %}壁纸,小影壁纸,免费壁纸,免费壁纸下载,4K壁纸,高清壁纸{% endblock %}" />
+    <meta name="description" content="{% block description %}小影壁纸提供海量高清壁纸、4K壁纸、电脑壁纸、手机壁纸免费下载，每日更新，全部免费。{% endblock %}" />
+    <!-- canonical：声明当前页面的权威地址，避免分页/搜索参数产生重复内容 -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+    <link rel="shortcut icon" href="/media/favicon.ico">
+    <link rel="bookmark" href="/media/favicon.ico">
+    <link href="/static/css/style.css?v={{ STATIC_VERSION }}" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/static/js/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/js/common.js?v={{ STATIC_VERSION }}"></script>
+    <script src="/static/js/jquery.SuperSlide.js"></script>
+    {% block head %}{% endblock %}
+
+</head>
+
+<body>
+    {% include 'common_html/headers.html' %}
+    {% block content %}{% endblock %}
+    {% include 'common_html/link.html' %}
+    {% include 'common_html/footer.html' %}
+
+    {% block js %}{% endblock %}
+
+</body>
+
+</html>

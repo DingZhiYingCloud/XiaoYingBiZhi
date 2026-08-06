@@ -1,0 +1,244 @@
+{% extends 'template.html' %}
+
+{% block title %}{{ seo_title|default:title }}_小影壁纸_免费壁纸下载{% endblock %}
+{% block keywords %}{{ seo_keywords }}{% if seo_keywords %},{% endif %}壁纸,小影壁纸,免费壁纸,免费壁纸下载,4K壁纸,高清壁纸{% endblock %}
+{% block description %}{{ seo_description }}{% if seo_description %}。{% endif %}小影壁纸提供高清壁纸免费下载。{% endblock %}
+
+{% block head %}
+<style>
+    .detail-wrap {
+        max-width: 1200px;
+        margin: 16px auto;
+        padding: 0 16px;
+    }
+    /* 面包屑 */
+    .detail-crumb {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 12px;
+    }
+    .detail-crumb a {
+        color: #3a8ee6;
+        text-decoration: none;
+    }
+    .detail-crumb a:hover {
+        text-decoration: underline;
+    }
+    /* 主区 */
+    .detail-main {
+        display: flex;
+        gap: 24px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        padding: 20px;
+    }
+    .detail-photo {
+        flex: 1;
+        min-width: 0;
+    }
+    .detail-photo h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+        line-height: 1.4;
+    }
+    .detail-photo img {
+        display: block;
+        max-width: 100%;
+        max-height: 70vh;
+        margin: 0 auto;
+        border-radius: 4px;
+        background: #f5f5f5;
+    }
+    /* 侧栏信息 */
+    .detail-side {
+        width: 260px;
+        flex-shrink: 0;
+    }
+    .detail-side .btn-download {
+        display: block;
+        text-align: center;
+        padding: 12px 0;
+        background: #3a8ee6;
+        color: #fff;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+    .detail-side .btn-download:hover {
+        background: #2f7fd0;
+    }
+    /* 下载中状态：真实原图需经代理获取（哲风源），点击后立即反馈 */
+    .detail-side .btn-download.loading {
+        background: #9db8d8;
+        cursor: wait;
+        pointer-events: none;
+    }
+    .detail-info {
+        border: 1px solid #eee;
+        border-radius: 4px;
+    }
+    .detail-info p {
+        display: flex;
+        justify-content: space-between;
+        margin: 0;
+        padding: 10px 14px;
+        font-size: 13px;
+        color: #555;
+        border-bottom: 1px solid #f2f2f2;
+    }
+    .detail-info p:last-child {
+        border-bottom: none;
+    }
+    .detail-info p span {
+        color: #333;
+        text-align: right;
+    }
+    /* 猜你喜欢 */
+    .detail-related {
+        margin-top: 20px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        padding: 20px;
+    }
+    .detail-related h2 {
+        font-size: 16px;
+        margin: 0 0 14px;
+    }
+    .related-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+    .related-item {
+        display: block;
+        text-decoration: none;
+        color: #333;
+        border: 1px solid #f0f0f0;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .related-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+    }
+    .related-item img {
+        display: block;
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        background: #f5f5f5;
+    }
+    .related-item b {
+        display: block;
+        padding: 6px 8px;
+        font-size: 12px;
+        font-weight: normal;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+        .detail-main {
+            flex-direction: column;
+        }
+        .detail-side {
+            width: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-wrap">
+    <nav class="detail-crumb">
+        <a href="/">首页</a>
+        &gt;
+        {% if category_href %}
+            <a href="{{ category_href }}">{{ category|default:'分类' }}</a>
+        {% else %}
+            {{ category|default:'分类' }}
+        {% endif %}
+        &gt;
+        {{ title }}
+    </nav>
+    <div class="detail-main">
+        <div class="detail-photo">
+            <h1>{{ title }}</h1>
+            <img src="{% url 'proxy_image' %}?url={{ image|urlencode }}" alt="{{ title }}" title="{{ title }}">
+        </div>
+        <aside class="detail-side">
+            <a id="btn-download" class="btn-download" href="{% url 'proxy_image' %}?url={{ image|urlencode }}&download=1&detail_id={{ pid }}">下载原图{% if size %}（{{ size }}）{% endif %}</a>
+            <div class="detail-info">
+                {% if category %}<p>分类 <span>{{ category }}</span></p>{% endif %}
+                {% if size %}<p>尺寸 <span>{{ size }}</span></p>{% endif %}
+                {% if volume %}<p>体积 <span>{{ volume }}</span></p>{% endif %}
+                {% if updated %}<p>更新 <span>{{ updated }}</span></p>{% endif %}
+            </div>
+        </aside>
+    </div>
+    {% if related %}
+    <div class="detail-related">
+        <h2>猜你喜欢</h2>
+        <div class="related-list">
+            {% for r in related %}
+            <a class="related-item" href="{% url 'detail' r.detail_id %}" title="{{ r.title }}">
+                <img src="{% url 'proxy_image' %}?url={{ r.image|urlencode }}" alt="{{ r.title }}" loading="lazy">
+                <b>{{ r.title }}</b>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block js %}
+{% if slow_download %}
+<script>
+    // 真实原图需经代理 PoW 获取（哲风源），点击后立即置为"获取中"状态。
+    // 用 fetch 拉取原图字节（而非<a>导航式下载，后者浏览器下载附件时
+    // 无任何 JS 回调，loading 状态无法结束），完成后恢复按钮。
+    (function () {
+        var btn = document.getElementById('btn-download');
+        if (!btn) return;
+        var orig = btn.innerHTML; // 缓存原始按钮文案，完成后恢复
+        btn.addEventListener('click', function (e) {
+            if (btn.dataset.busy) return;
+            e.preventDefault();
+            btn.dataset.busy = '1';
+            btn.classList.add('loading');
+            btn.textContent = '正在获取原图，请稍候…';
+            fetch(btn.href)
+                .then(function (resp) {
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    // 文件名取自服务器 Content-Disposition（如 18601605145677184.png）
+                    var cd = resp.headers.get('Content-Disposition') || '';
+                    var m = /filename="?([^";]+)/.exec(cd);
+                    var name = m ? m[1] : 'wallpaper';
+                    return resp.blob().then(function (blob) { return { blob: blob, name: name }; });
+                })
+                .then(function (r) {
+                    // 创建临时 <a> 触发浏览器保存文件
+                    var a = document.createElement('a');
+                    a.href = URL.createObjectURL(r.blob);
+                    a.download = r.name;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+                })
+                .catch(function () {
+                    alert('下载失败，请稍后重试');
+                })
+                .finally(function () {
+                    btn.dataset.busy = '';
+                    btn.classList.remove('loading');
+                    btn.innerHTML = orig;
+                });
+        });
+    })();
+</script>
+{% endif %}
+{% endblock %}
